@@ -1,6 +1,6 @@
-# Oikos website
+# Philotechnia website
 
-Static website for Oikos (οἶκος), a web design studio for hotels in Greece.
+Static website for Philotechnia (φιλοτεχνία), a web design studio for hotels in Greece.
 Plain HTML, CSS and JavaScript. No build step, no frameworks, no external requests.
 
 ## What is in this folder
@@ -20,10 +20,10 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, no external reques
 
 ## Publish on GitHub Pages
 
-1. Create a new repository on GitHub (for example `oikos`).
+1. Create a new repository on GitHub (for example `philotechnia`).
 2. Upload **the contents of this folder** to the repository root, so that `index.html` sits at the top level. Include the hidden `.nojekyll` file.
 3. In the repository, open **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-4. After a minute the site is live at `https://YOUR-USERNAME.github.io/oikos/`.
+4. After a minute the site is live at `https://YOUR-USERNAME.github.io/philotechnia/`.
 
 All links in the site are relative, so it works at that address, at `YOUR-USERNAME.github.io`, and on a custom domain without changes. For a custom domain, enter it under **Settings → Pages → Custom domain**.
 
@@ -34,9 +34,6 @@ Search the whole folder for each of these and replace it everywhere.
 | Search for | What it is | Appears in |
 | --- | --- | --- |
 | `hello@example.com` | Email address (shown, used in links and as the enquiry form recipient) | every page |
-| `+30 210 000 0000` | Phone number as displayed | every page |
-| `+302100000000` | The same phone number inside `tel:` links (no spaces) | every page |
-| `Athens, Greece` | Studio location (also `"addressLocality": "Athens"` in the page head) | every page |
 | `https://www.instagram.com/` | Instagram link. Currently opens the Instagram home page | footer of every page |
 | `https://www.linkedin.com/` | LinkedIn link | footer of every page |
 | `https://www.facebook.com/` | Facebook link | footer of every page |
@@ -58,7 +55,7 @@ These were written for you and describe your business, so please check that they
 - Top bar: "Now booking hotel website projects for the 2027 season"
 - Contact page: "A first conversation is free and comes with no obligation."
 - The four steps in the "From first call to first booking" slider
-- "About Oikos": "a small web design studio that works only with hospitality in Greece"
+- "About Philotechnia": "a small web design studio that works only with hospitality in Greece"
 
 ## Enquiry form
 
@@ -105,7 +102,7 @@ The supplied designs were 1366 × 768 PNG files with no watermarks. They were co
 
 ## Fonts
 
-Inter (The Inter Project Authors) and Cardo (David J. Perry) are both published under the SIL Open Font License 1.1. The licence texts are in `assets/fonts/`. The font files are subsets containing Latin and Greek, including polytonic Greek for "οἶκος".
+Inter (The Inter Project Authors) and Cardo (David J. Perry) are both published under the SIL Open Font License 1.1. The licence texts are in `assets/fonts/`. The font files are subsets containing Latin and Greek, including the Greek for "φιλοτεχνία".
 
 ## Browser support and accessibility
 

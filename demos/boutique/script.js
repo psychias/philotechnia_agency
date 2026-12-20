@@ -1,4 +1,4 @@
-/* Aethra · stone guesthouse · design concept by Oikos */
+/* Aethra · stone guesthouse · design concept by Philotechnia */
 (function () {
   "use strict";
   var doc = document.documentElement;

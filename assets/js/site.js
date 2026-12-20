@@ -1,4 +1,4 @@
-/* Oikos — site behaviour. Plain JavaScript, no dependencies.
+/* Philotechnia — site behaviour. Plain JavaScript, no dependencies.
    Every feature is an enhancement: the pages read and link correctly without it. */
 (function () {
   'use strict';

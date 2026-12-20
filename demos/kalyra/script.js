@@ -1,4 +1,4 @@
-/* Kalyra Resort & Spa · design concept by Oikos */
+/* Kalyra Resort & Spa · design concept by Philotechnia */
 (function () {
   "use strict";
   var doc = document.documentElement;
