@@ -33,7 +33,8 @@ Search the whole folder for each of these and replace it everywhere.
 
 | Search for | What it is | Appears in |
 | --- | --- | --- |
-| `hello@example.com` | Email address (shown, used in links and as the enquiry form recipient) | every page |
+| `philotechnia.info@gmail.com` | Email address (shown, used in links and as the enquiry form recipient) | every page |
+| `https://calendly.com/philotechnia-info/30min` | Calendly link for booking a 30-minute call | `index.html` (slider and enquiry form), `contact.html` |
 | `https://www.instagram.com/` | Instagram link. Currently opens the Instagram home page | footer of every page |
 | `https://www.linkedin.com/` | LinkedIn link | footer of every page |
 | `https://www.facebook.com/` | Facebook link | footer of every page |
@@ -59,12 +60,12 @@ These were written for you and describe your business, so please check that they
 
 ## Enquiry form
 
-GitHub Pages cannot process forms. The form therefore opens the visitor's own email app with the message filled in, addressed to the email in the form's `action` attribute (`mailto:hello@example.com`). Nothing is stored on the website.
+GitHub Pages cannot process forms. The form therefore opens the visitor's own email app with the message filled in, addressed to the email in the form's `action` attribute (`mailto:philotechnia.info@gmail.com`). Nothing is stored on the website.
 
 To receive enquiries through a form service instead (Formspree, Basin, Getform and similar):
 
 1. Create a form with the service and copy the address it gives you.
-2. In `index.html` and `contact.html`, change `action="mailto:hello@example.com"` to that address and delete `enctype="text/plain"`.
+2. In `index.html` and `contact.html`, change `action="mailto:philotechnia.info@gmail.com"` to that address and delete `enctype="text/plain"`.
 3. Update the sentence under the button and the "enquiry form" section of `privacy.html`, because data will then be sent to that service.
 
 The script notices that the action is no longer `mailto:` and lets the form submit normally.
