@@ -16,13 +16,75 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* Language: Greek is the default in the HTML, English is stored in data-en* attributes
+     and swapped in by the EN / ΕΛ button. The choice is remembered on this device only. */
+  var root = doc.documentElement;
+  var STR = {
+    el: { openMenu: 'Άνοιγμα μενού', closeMenu: 'Κλείσιμο μενού', subject: 'Αίτημα για ιστοσελίδα', name: 'Όνομα', email: 'Email', property: 'Κατάλυμα', type: 'Τύπος καταλύματος',
+          sent: 'Η εφαρμογή email σας θα πρέπει να έχει ανοίξει με το μήνυμα έτοιμο. Αν δεν συνέβη τίποτα, γράψτε μας στο ',
+          preview: 'Προεπισκόπηση σχεδίου', close: 'Κλείσιμο προεπισκόπησης', prev: 'Προηγούμενη σελίδα', next: 'Επόμενη σελίδα', toggle: 'EN', toggleLabel: 'Switch to English', toggleLang: 'en' },
+    en: { openMenu: 'Open menu', closeMenu: 'Close menu', subject: 'Website enquiry', name: 'Name', email: 'Email', property: 'Property', type: 'Type of property',
+          sent: 'Your email app should now be open with the message ready to send. If nothing happened, write to us at ',
+          preview: 'Design preview', close: 'Close preview', prev: 'Previous page', next: 'Next page', toggle: 'ΕΛ', toggleLabel: 'Αλλαγή σε Ελληνικά', toggleLang: 'el' }
+  };
+  var lang = function () { return root.lang === 'en' ? 'en' : 'el'; };
+  var S = function (key) { return STR[lang()][key]; };
+  var store = function (v) {
+    try {
+      if (v === undefined) return localStorage.getItem('lang');
+      if (v) localStorage.setItem('lang', v); else localStorage.removeItem('lang');
+    } catch (e) {}
+    return null;
+  };
+  var ATTRS = ['aria-label', 'alt', 'title', 'content'];
+  var swapHTML = function (el, html) {
+    var svgs = [];
+    var cur = el.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, function (m) { svgs.push(m); return '{svg}'; });
+    if (el.getAttribute('data-el') === null) el.setAttribute('data-el', cur);
+    el.innerHTML = html.replace(/\{svg\}/g, function () { return svgs.shift() || ''; });
+  };
+  var applyLang = function (l) {
+    var en = l === 'en';
+    root.lang = l;
+    $$('[data-en]').forEach(function (el) {
+      if (el.tagName === 'TITLE') {
+        if (el.getAttribute('data-el') === null) el.setAttribute('data-el', el.textContent);
+        doc.title = el.getAttribute(en ? 'data-en' : 'data-el');
+        return;
+      }
+      var v = en ? el.getAttribute('data-en') : el.getAttribute('data-el');
+      if (v === null) return;
+      swapHTML(el, v);
+    });
+    $$('[data-en-t]').forEach(function (el) {
+      var node = null;
+      for (var n = el.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3 && n.nodeValue.trim()) { node = n; break; } }
+      if (!node) return;
+      if (el.getAttribute('data-el-t') === null) el.setAttribute('data-el-t', node.nodeValue.trim());
+      var v = el.getAttribute(en ? 'data-en-t' : 'data-el-t');
+      node.nodeValue = node.nodeValue.replace(/\S[\s\S]*\S|\S/, function () { return v; });
+    });
+    ATTRS.forEach(function (a) {
+      $$('[data-en-' + a + ']').forEach(function (el) {
+        if (el.getAttribute('data-el-' + a) === null) el.setAttribute('data-el-' + a, el.getAttribute(a));
+        el.setAttribute(a, el.getAttribute(en ? 'data-en-' + a : 'data-el-' + a));
+      });
+    });
+    var btn = $('[data-lang-toggle]');
+    if (btn) { btn.textContent = S('toggle'); btn.setAttribute('lang', S('toggleLang')); btn.setAttribute('aria-label', S('toggleLabel')); }
+    var menuBtn = $('.nav-toggle');
+    if (menuBtn) menuBtn.setAttribute('aria-label', header && header.classList.contains('nav-open') ? S('closeMenu') : S('openMenu'));
+    $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+    doc.dispatchEvent(new CustomEvent('langchange'));
+  };
+
   /* Mobile menu -------------------------------------------------------------- */
   var toggle = $('.nav-toggle');
   if (toggle && header) {
     var setOpen = function (open) {
       header.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? S('closeMenu') : S('openMenu'));
       doc.body.style.overflow = open ? 'hidden' : '';
     };
     toggle.addEventListener('click', function () { setOpen(!header.classList.contains('nav-open')); });
@@ -76,7 +138,8 @@
       i = Math.max(0, Math.min(count - 1, i));
       track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
-    var update = function () { var i = index(); prev.disabled = i <= 0; next.disabled = i >= count - 1; };
+    var counter = $('[data-count]', slider);
+    var update = function () { var i = index(); prev.disabled = i <= 0; next.disabled = i >= count - 1; if (counter) counter.textContent = (i + 1) + ' / ' + count; };
     prev.addEventListener('click', function () { go(index() - 1); });
     next.addEventListener('click', function () { go(index() + 1); });
     track.addEventListener('keydown', function (e) {
@@ -90,14 +153,16 @@
 
   /* Rotating word in the enquiry headline ------------------------------------ */
   $$('[data-rotate]').forEach(function (el) {
-    var words = (el.getAttribute('data-rotate') || '').split('|').filter(Boolean);
-    if (words.length < 2 || reduceMotion) return;
+    var words = function () { return (el.getAttribute(lang() === 'en' ? 'data-rotate-en' : 'data-rotate') || '').split('|').filter(Boolean); };
     var i = 0;
+    doc.addEventListener('langchange', function () { i = 0; el.textContent = words()[0] || ''; });
+    if (words().length < 2 || reduceMotion) return;
     setInterval(function () {
       el.classList.add('is-out');
       setTimeout(function () {
-        i = (i + 1) % words.length;
-        el.textContent = words[i];
+        var w = words();
+        i = (i + 1) % w.length;
+        el.textContent = w[i];
         el.classList.remove('is-out');
       }, 450);
     }, 2600);
@@ -116,18 +181,18 @@
       var to = action.slice(7);
       var get = function (name) { return form.elements[name] ? String(form.elements[name].value).trim() : ''; };
       var property = get('property');
-      var subject = 'Website enquiry' + (property ? ' — ' + property : '');
+      var subject = S('subject') + (property ? ' — ' + property : '');
       var lines = [
-        'Name: ' + (get('first_name') + ' ' + get('last_name')).trim(),
-        'Email: ' + get('email'),
-        'Property: ' + property,
-        'Type of property: ' + get('type'),
+        S('name') + ': ' + (get('first_name') + ' ' + get('last_name')).trim(),
+        S('email') + ': ' + get('email'),
+        S('property') + ': ' + property,
+        S('type') + ': ' + get('type'),
         '',
         get('message')
       ];
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       var status = $('.form__status', form);
-      if (status) status.textContent = 'Your email app should now be open with the message ready to send. If nothing happened, write to us at ' + to + '.';
+      if (status) status.textContent = S('sent') + to + '.';
     });
   });
 
@@ -139,15 +204,15 @@
     };
     var box = doc.createElement('dialog');
     box.className = 'lightbox';
-    box.setAttribute('aria-label', 'Design preview');
+    box.setAttribute('aria-label', S('preview'));
     box.innerHTML =
       '<div class="lightbox__in">' +
         '<div class="lightbox__bar"><span class="lightbox__count"></span>' +
-          '<button type="button" class="lightbox__close" aria-label="Close preview">' + icon('M6 6l12 12M18 6L6 18') + '</button></div>' +
+          '<button type="button" class="lightbox__close" aria-label="' + S('close') + '">' + icon('M6 6l12 12M18 6L6 18') + '</button></div>' +
         '<div class="lightbox__stage">' +
-          '<button type="button" class="lightbox__prev" aria-label="Previous page">' + icon('M15 5l-7 7 7 7') + '</button>' +
+          '<button type="button" class="lightbox__prev" aria-label="' + S('prev') + '">' + icon('M15 5l-7 7 7 7') + '</button>' +
           '<img alt="">' +
-          '<button type="button" class="lightbox__next" aria-label="Next page">' + icon('M9 5l7 7-7 7') + '</button>' +
+          '<button type="button" class="lightbox__next" aria-label="' + S('next') + '">' + icon('M9 5l7 7-7 7') + '</button>' +
         '</div>' +
         '<p class="lightbox__cap" aria-live="polite"></p>' +
       '</div>';
@@ -208,6 +273,15 @@
     });
     if (location.hash === '#book') openBooking(true);
   }
+
+  /* Language button + saved choice ------------------------------------------- */
+  var langBtn = $('[data-lang-toggle]');
+  if (langBtn) langBtn.addEventListener('click', function () {
+    var next = lang() === 'en' ? 'el' : 'en';
+    applyLang(next);
+    store(next === 'en' ? 'en' : '');   // Greek is the default, so nothing is kept for it
+  });
+  if (store() === 'en') applyLang('en');
 
   /* Footer year -------------------------------------------------------------- */
   $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });

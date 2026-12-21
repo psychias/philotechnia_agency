@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Philotechnia</title>
+<title data-en="Page not found | Philotechnia">Η σελίδα δεν βρέθηκε | Φιλοτεχνία</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2B6094">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B6094'/%3E%3Cg fill='none' stroke='%23F3F0E7' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 29 32 13l19 16'/%3E%3Ccircle cx='32' cy='40' r='11'/%3E%3C/g%3E%3C/svg%3E">
@@ -24,13 +24,23 @@
 <main>
   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21 24 6l18 15"/><circle cx="24" cy="31" r="10"/></svg>
   <p class="code" aria-hidden="true">404</p>
-  <h1>This room doesn’t exist.</h1>
-  <p>The page you were looking for has moved or was never here. Let us show you back to the lobby.</p>
-  <a id="home" href="./">Back to the home page</a>
+  <h1 data-en-t="This room doesn’t exist.">Αυτό το δωμάτιο δεν υπάρχει.</h1>
+  <p data-en-t="The page you were looking for has moved or was never here. Let us show you back to the lobby.">Η σελίδα που αναζητούσατε μετακινήθηκε ή δεν υπήρξε ποτέ. Ας σας επιστρέψουμε στην υποδοχή.</p>
+  <a id="home" href="./" data-en-t="Back to the home page">Πίσω στην αρχική σελίδα</a>
 </main>
 <script>
   // GitHub Pages serves a project site from /repository-name/ and a user or
   // custom-domain site from /. Find which one holds the stylesheet and link home.
+  (function () {
+    // Greek by default; show English if the visitor chose it earlier (kept only on this device)
+    try {
+      if (localStorage.getItem('lang') === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = document.querySelector('title').getAttribute('data-en');
+        [].forEach.call(document.querySelectorAll('[data-en-t]'), function (el) { el.textContent = el.getAttribute('data-en-t'); });
+      }
+    } catch (e) {}
+  })();
   (function () {
     var link = document.getElementById('home');
     var first = location.pathname.split('/')[1] || '';
