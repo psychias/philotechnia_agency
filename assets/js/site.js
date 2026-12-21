@@ -187,6 +187,28 @@
     box.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
   }
 
+  /* Booking calendar: hidden until a "#book" link is used ------------------------
+     The Calendly frame loads only then, so Calendly is not contacted before the
+     visitor asks for it. Without JavaScript the section shows the Calendly link. */
+  var booking = $('[data-booking]');
+  if (booking) {
+    var frame = $('iframe[data-src]', booking);
+    var openBooking = function (scroll) {
+      booking.hidden = false;
+      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+      if (scroll) booking.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    };
+    booking.hidden = true;
+    $$('a[href="#book"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        openBooking(true);
+        if (history.replaceState) history.replaceState(null, '', '#book');
+      });
+    });
+    if (location.hash === '#book') openBooking(true);
+  }
+
   /* Footer year -------------------------------------------------------------- */
   $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 })();
