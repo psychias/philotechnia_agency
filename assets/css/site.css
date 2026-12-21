@@ -468,6 +468,13 @@ html:not(.js) .slider__track{scrollbar-width:auto}
 .contact-grid dt{color:var(--sea);margin-bottom:.5rem}
 .contact-grid dd{font-size:1.15rem;line-height:1.45;overflow-wrap:anywhere}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.booking{margin-bottom:var(--space-2);scroll-margin-top:6rem}
+.booking h2{text-align:center}
+.booking__lead{text-align:center;margin:1rem auto 2rem;max-width:640px}
+.booking__frame{border:1px solid var(--sea);background:var(--white)}
+.booking__frame iframe{display:block;width:100%;height:760px;border:0}
+.booking__fallback{text-align:center;font-size:.9rem;margin-top:1rem}
+@media (max-width:760px){.booking__frame iframe{height:1050px}}
 
 .todo{display:inline-block;background:#FFF1C9;color:#5B4300;border-radius:4px;padding:0 .4em;font-size:.92em}
 .notice{border-left:3px solid var(--sea);background:var(--marble);padding:1.1rem 1.4rem;margin-bottom:2rem;font-size:1rem}

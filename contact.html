@@ -64,8 +64,17 @@
 <section class="wrap w-wide" aria-label="Contact details" style="margin-bottom:var(--space-2)">
   <dl class="contact-grid">
     <div><dt class="caps">Email</dt><dd><a href="mailto:philotechnia.info@gmail.com">philotechnia.info@gmail.com</a></dd></div>
-    <div><dt class="caps">Book a call</dt><dd><a href="https://calendly.com/philotechnia-info/30min" target="_blank" rel="noopener">Pick a 30-minute slot</a></dd></div>
+    <div><dt class="caps">Book a call</dt><dd><a href="#book">Pick a 30-minute slot</a></dd></div>
   </dl>
+</section>
+
+<section class="wrap w-wide booking" id="book" aria-labelledby="book-title">
+  <h2 id="book-title">Book a free 30-minute call</h2>
+  <p class="booking__lead">Pick a time that suits you. You will get a confirmation by email with the call details.</p>
+  <div class="booking__frame">
+    <iframe src="https://calendly.com/philotechnia-info/30min?embed_type=Inline&amp;embed_domain=philotechnia.eu&amp;hide_event_type_details=0&amp;primary_color=2b6094" title="Book a 30-minute call with Philotechnia" loading="lazy"></iframe>
+  </div>
+  <p class="booking__fallback">Calendar not showing? <a href="https://calendly.com/philotechnia-info/30min" rel="noopener">Open it on Calendly</a>.</p>
 </section>
 
 </main>
@@ -86,7 +95,7 @@
 <section class="enquiry" id="enquiry" aria-labelledby="enquiry-title">
   <div class="wrap w-wide">
     <h2 class="enquiry__title" id="enquiry-title"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21 24 6l18 15"/><circle cx="24" cy="31" r="10"/></svg><span>A home for your</span> <span class="rotator" data-rotate="story|rooms|guests|island|next season|direct bookings">story</span></h2>
-    <p class="enquiry__lead">Tell us about your property and what you would like your website to do. We will reply by email. Prefer to talk? <a href="https://calendly.com/philotechnia-info/30min" target="_blank" rel="noopener">Book a free 30-minute call</a>.</p>
+    <p class="enquiry__lead">Tell us about your property and what you would like your website to do. We will reply by email. Prefer to talk? <a href="#book">Book a free 30-minute call</a>.</p>
     <form class="form" action="mailto:philotechnia.info@gmail.com" method="post" enctype="text/plain" data-enquiry>
       <div class="form__grid">
         <div class="field field--quarter"><label for="f-first">First name *</label><input id="f-first" name="first_name" type="text" autocomplete="given-name" required></div>

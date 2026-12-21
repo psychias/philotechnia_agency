@@ -34,7 +34,7 @@ Search the whole folder for each of these and replace it everywhere.
 | Search for | What it is | Appears in |
 | --- | --- | --- |
 | `philotechnia.info@gmail.com` | Email address (shown, used in links and as the enquiry form recipient) | every page |
-| `https://calendly.com/philotechnia-info/30min` | Calendly link for booking a 30-minute call | `index.html` (slider and enquiry form), `contact.html` |
+| `https://calendly.com/philotechnia-info/30min` | Calendly booking calendar, embedded on `contact.html` (section `#book`); the home page links to it | `contact.html` |
 | `https://www.instagram.com/` | Instagram link. Currently opens the Instagram home page | footer of every page |
 | `https://www.linkedin.com/` | LinkedIn link | footer of every page |
 | `https://www.facebook.com/` | Facebook link | footer of every page |
